@@ -11,6 +11,7 @@ dotfiles/
 ├── sakura-season/          🌸 Cherry blossom pink — soft & warm
 │   ├── niri/config.kdl
 │   ├── BetterDiscord/themes/sakura-season.theme.css
+│   ├── quickshell/blur-backdrop/shell.qml
 │   ├── waybar/config, style.css, lang.sh
 │   ├── fuzzel/fuzzel.ini
 │   ├── alacritty/
@@ -24,11 +25,12 @@ dotfiles/
 │   ├── mako/config
 │   ├── fastfetch/config.jsonc
 │   ├── nvim/init.lua
-│   └── scripts/fuzzel-emoji
+│   └── scripts/fuzzel-emoji, wallpaper-blur.sh
 │
 └── violet-evergarden/      ✉️ Violet iris blue — quiet & dignified
     ├── niri/config.kdl
     ├── BetterDiscord/themes/violet-evergarden.theme.css
+    ├── quickshell/blur-backdrop/shell.qml
     ├── waybar/config, style.css, lang.sh
     ├── fuzzel/fuzzel.ini
     ├── alacritty/
@@ -42,7 +44,7 @@ dotfiles/
     ├── mako/config
     ├── fastfetch/config.jsonc
     ├── nvim/init.lua
-    └── scripts/fuzzel-emoji
+    └── scripts/fuzzel-emoji, wallpaper-blur.sh
 ```
 
 ## Themes
@@ -206,6 +208,9 @@ sudo dnf install swww
 # Session lifecycle (DMS — enables proper login/logout flow)
 sudo dnf install dms
 
+# Blurred wallpaper in the Niri Overview backdrop
+sudo dnf install quickshell
+
 # Power menu (Mod+Shift+E)
 sudo dnf install wlogout
 
@@ -295,10 +300,17 @@ cp $THEME/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
 mkdir -p ~/.config/nvim
 cp $THEME/nvim/init.lua ~/.config/nvim/init.lua
 
-# Scripts (emoji picker)
+# Scripts (emoji picker + backdrop blur)
 mkdir -p ~/.config/scripts
 cp $THEME/scripts/fuzzel-emoji ~/.config/scripts/fuzzel-emoji
 chmod +x ~/.config/scripts/fuzzel-emoji
+cp $THEME/scripts/wallpaper-blur.sh ~/.config/scripts/wallpaper-blur.sh
+chmod +x ~/.config/scripts/wallpaper-blur.sh
+
+# Overview backdrop — blurred wallpaper surface (Quickshell)
+mkdir -p ~/.config/quickshell
+cp -r $THEME/quickshell/blur-backdrop ~/.config/quickshell/blur-backdrop
+~/.config/scripts/wallpaper-blur.sh
 
 # Wallpaper — place your image here:
 mkdir -p ~/.config/wallpaper
@@ -328,6 +340,36 @@ niri msg action quit-and-replace
 | `Print` | Screenshot |
 | `Ctrl+Print` | Screenshot (screen) |
 | `Alt+Print` | Screenshot (window) |
+
+## Overview backdrop
+
+In the Overview, niri paints one flat colour behind the whole workspace strip
+(`overview { backdrop-color }` — its alpha is ignored, so it can't be made see-through).
+The wallpaper only exists *inside* each workspace, which is why the empty space
+around them looks grey no matter what you set.
+
+The way around it is `place-within-backdrop` (niri 25.05+): a background-layer surface
+whose namespace matches a layer-rule is drawn into the backdrop instead of onto a
+workspace. Both themes ship that surface — a small Quickshell file — plus a script
+that bakes a blurred copy of the wallpaper:
+
+```bash
+~/.config/scripts/wallpaper-blur.sh          # after changing the wallpaper
+DIM=62 ~/.config/scripts/wallpaper-blur.sh   # darker than the theme default
+```
+
+| Theme | Blur brightness | Saturation | Fallback tint |
+|---|---|---|---|
+| Sakura Season | 88% | 120% | `#8f7973` |
+| Violet Evergarden | 78% | 112% | `#816b63` |
+
+The image is written to `~/.cache/niri-blur/wallpaper-blur.jpg`, so the compositor
+does no work at runtime — it is just a JPEG on a layer surface, started at login by
+`spawn-sh-at-startup "qs …"`. Press `Mod+O` to see it. Changing the wallpaper only
+requires re-running the script; it prints the fresh `backdrop-color` for `config.kdl`.
+
+To opt out, comment out the `spawn-sh-at-startup "qs …"` line and the matching
+`layer-rule` — the flat `backdrop-color` takes over again.
 
 ## Lock screen
 

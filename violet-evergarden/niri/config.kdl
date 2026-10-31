@@ -140,6 +140,11 @@ spawn-at-startup "ashell"
 spawn-at-startup "swww-daemon"
 spawn-sh-at-startup "sleep 0.5 && swww img ~/.config/wallpaper/wallpaper.jpg"
 
+// Blurred copy of the wallpaper for the Overview backdrop — a background
+// layer surface that niri pushes behind the workspaces (see the layer-rule
+// further down). Regenerate with ~/.config/scripts/wallpaper-blur.sh.
+spawn-sh-at-startup "qs -n -d -p ~/.config/quickshell/blur-backdrop"
+
 // Optional: notification daemon
 // spawn-at-startup "mako"
 
@@ -200,6 +205,24 @@ blur {
     offset 3.0
     noise 0.02
     saturation 1.5
+}
+
+// ─── Overview Backdrop — Blurred Wallpaper ───
+
+// The backdrop behind the workspace strip, visible in the Overview and in the
+// gap between workspaces. By default it is one flat colour. Anything parked on
+// the background layer with this namespace is drawn there instead, so the
+// surface above can show a blurred copy of the wallpaper.
+layer-rule {
+    match namespace="^blur-backdrop$"
+    place-within-backdrop true
+}
+
+// Flat tint sampled from the blur — invisible under the blurred surface, but
+// it covers the first frame at login and any edge the image does not reach.
+// Re-sample with ~/.config/scripts/wallpaper-blur.sh after changing wallpaper.
+overview {
+    backdrop-color "#816b63"    // muted walnut average
 }
 
 // ─── Animations — Smooth & Gentle ───────────
