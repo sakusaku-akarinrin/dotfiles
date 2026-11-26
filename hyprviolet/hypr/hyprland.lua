@@ -168,6 +168,10 @@ hl.on("hyprland.start", function()
     -- hyprpm-managed plugins (Hyprspace) are not loaded until hyprpm loads them.
     hl.exec_cmd("hyprpm reload -n")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    -- Dark apps. GTK3 programs read ~/.config/gtk-3.0/settings.ini; libadwaita
+    -- ones (Files, the Settings panels, ...) read this dconf key, so it needs a
+    -- session bus. Both commands are no-ops if gsettings is unavailable.
+    hl.exec_cmd([[command -v gsettings >/dev/null 2>&1 && { gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'; gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'; } || true]])
 end)
 
 -- ─── Window rules ────────────────────────────────────────────────
