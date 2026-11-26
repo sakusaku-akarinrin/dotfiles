@@ -147,6 +147,15 @@ hl.animation({ leaf = "layers",     enabled = true, speed = 2,   bezier = "defau
 hl.animation({ leaf = "fade",       enabled = true, speed = 2.5, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3,   bezier = "default" })
 
+-- ─── Trackpad gestures ───────────────────────────────────────────
+-- Gestures are opt-in in 0.57: nothing is registered on a fresh config, so a
+-- three-finger swipe does nothing until it is declared here. `action =
+-- "workspace"` is Hyprland's workspace swipe; it honours the
+-- gestures:workspace_swipe_* options (distance, invert, create_new, ...) and
+-- leaves vertical swipes free for Hyprspace's swipe-to-open.
+
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
 -- ─── Autostart ───────────────────────────────────────────────────
 
 hl.on("hyprland.start", function()
