@@ -12,6 +12,9 @@
 #   Midnight ink .... #1a1830    Deepest navy bar background
 
 position = "Top"
+# Default is "Bottom" (below floating windows) — floating windows and the
+# overview can cover the bar there. Keep it on the top layer instead.
+layer = "Top"
 region = "en-SG"
 
 [modules]
@@ -103,7 +106,7 @@ enabled = true
 
 # ── Notifications Daemon ────────────────
 [notifications]
-toast_position = "top_right"
+toast_position = "TopRight"
 toast_timeout = 5000
 toast_limit = 5
 toast_max_height = 150
