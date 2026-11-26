@@ -133,6 +133,20 @@ hl.config({
     },
 })
 
+-- ─── Animations ──────────────────────────────────────────────────
+-- `speed` is a duration in deciseconds (1 ds = 100 ms), so lower is faster.
+-- Hyprland 0.57 compiles the animation tree with a global default of 8
+-- (800 ms), and the animated nodes inherit it, which reads as sluggish; this
+-- set lands at 200-300 ms. Anything not named here inherits `global`.
+-- Raise the numbers if it ever feels too abrupt.
+
+hl.animation({ leaf = "global",     enabled = true, speed = 3,   bezier = "default" })
+hl.animation({ leaf = "windows",    enabled = true, speed = 3,   bezier = "default" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2,   bezier = "default" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 2,   bezier = "default" })
+hl.animation({ leaf = "fade",       enabled = true, speed = 2.5, bezier = "default" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3,   bezier = "default" })
+
 -- ─── Autostart ───────────────────────────────────────────────────
 
 hl.on("hyprland.start", function()
@@ -278,8 +292,9 @@ hl.bind(mainMod .. " + CTRL + SHIFT + L",    hl.dsp.window.move({ monitor = "eDP
 -- exist here: workspaces are shared across both monitors.
 
 for i = 1, 9 do
-    hl.bind(mainMod .. " + " .. i,        hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + CTRL + " .. i, hl.dsp.window.move({ workspace = i, follow = false })) -- silent; Niri: move-column-to-workspace
+    hl.bind(mainMod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i, follow = true }))  -- move + follow (Hyprland habit)
+    hl.bind(mainMod .. " + CTRL + " .. i,  hl.dsp.window.move({ workspace = i, follow = false })) -- silent; Niri: move-column-to-workspace
 end
 
 -- Adjacent workspaces (Niri: focus-workspace down/up on U/I, Page_Down/Page_Up)
@@ -290,6 +305,17 @@ hl.bind(mainMod .. " + U",         hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(mainMod .. " + PAGE_DOWN", hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(mainMod .. " + I",         hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(mainMod .. " + PAGE_UP",   hl.dsp.focus({ workspace = "m-1" }))
+
+-- Arrow-key workspace walk: SHIFT + Left/Right changes workspace, and adding
+-- CTRL takes the focused window along. Both use `m±N`, which cycles through
+-- the workspaces that already exist on this monitor: it never jumps to the
+-- other monitor, never creates an empty one, and wraps at the ends (from the
+-- first workspace, Left lands on the last and vice versa). To create a new
+-- workspace, use the number keys or CTRL+U/I.
+hl.bind(mainMod .. " + SHIFT + LEFT",  hl.dsp.focus({ workspace = "m-1" }))
+hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.focus({ workspace = "m+1" }))
+hl.bind(mainMod .. " + CTRL + SHIFT + LEFT",  hl.dsp.window.move({ workspace = "m-1", follow = true }))
+hl.bind(mainMod .. " + CTRL + SHIFT + RIGHT", hl.dsp.window.move({ workspace = "m+1", follow = true }))
 
 -- Move window to adjacent workspace, silently (Niri: Mod+Ctrl+U/I, Page_Down/Page_Up)
 -- Moving creates the next workspace, as Niri does when the strip runs out.
