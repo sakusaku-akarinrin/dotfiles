@@ -1,0 +1,116 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+
+    // ── Module Layout ──────────────────────
+    "modules-left":  ["hyprland/workspaces"],
+    "modules-center": ["hyprland/window"],
+    "modules-right": ["hyprland/language", "pulseaudio", "network", "cpu", "memory", "battery", "custom/sakura", "tray", "clock"],
+
+    // ── Hyprland Workspaces ────────────────
+    "hyprland/workspaces": {
+        "all-outputs": false,
+        "format": "{icon}",
+        "format-icons": {
+            "urgent":   "⚠",
+            "active":   "💌",
+            "default":  "·"
+        }
+    },
+
+    // ── Hyprland Window Title ──────────────
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 60,
+        "separate-outputs": true,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": " $1",
+            "(.*) - Visual Studio Code": " $1"
+        }
+    },
+
+    // ── Hyprland Keyboard Language ─────────
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "⌨️ EN",
+        "format-th": "⌨️ TH",
+        "tooltip": false
+    },
+
+    // ── Custom: Sakura Separator ──────────
+    "custom/sakura": {
+        "format": "💌",
+        "interval": "once",
+        "exec": "echo",
+        "tooltip": false
+    },
+
+    // ── Tray ───────────────────────────────
+    "tray": {
+        "spacing": 8,
+        "icon-size": 18
+    },
+
+    // ── Clock ──────────────────────────────
+    "clock": {
+        "format": "🕐 {:%a %d %b  %H:%M}",
+        "format-alt": "🕐 {:%Y-%m-%d %H:%M:%S}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    // ── CPU ────────────────────────────────
+    "cpu": {
+        "format": "🖥️ {usage}%",
+        "interval": 2,
+        "tooltip": true
+    },
+
+    // ── Memory ─────────────────────────────
+    "memory": {
+        "format": "💾 {}%",
+        "interval": 5,
+        "tooltip": true
+    },
+
+    // ── Battery ────────────────────────────
+    "battery": {
+        "bat": "BAT0",
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "🔋 {capacity}% {icon}",
+        "format-icons": ["", "", "", "", ""],
+        "format-charging": "⚡ {capacity}% ",
+        "tooltip": true
+    },
+
+    // ── Network ─────────────────────────────
+    "network": {
+        "format-wifi": "📶 {essid}  {signalStrength}%",
+        "format-ethernet": "🌐 {ipaddr}",
+        "format-disconnected": " ⚠️ Offline",
+        "tooltip-format": "{ifname} — {ipaddr}/{cidr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    // ── PulseAudio ─────────────────────────
+    "pulseaudio": {
+        "format": "🔊 {volume}% {icon}",
+        "format-bluetooth": "🔊 {volume}% {icon}",
+        "format-muted": "🔇 Muted",
+        "format-icons": {
+            "headphones": "",
+            "handsfree": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", ""]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "tooltip": true
+    }
+}

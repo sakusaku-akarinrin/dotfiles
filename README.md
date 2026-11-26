@@ -2,7 +2,7 @@
 
 Gentle. Professional. Organized.
 
-Two themes for Niri + ashell + BetterDiscord + Fuzzel + Alacritty + Starship — switch with a single cp command.
+Three themes for one ecosystem — Niri (sakura-season, violet-evergarden) and Hyprland (hyprviolet) — sharing ashell, BetterDiscord, Fuzzel, Alacritty and Starship. Switch with a single cp command.
 
 ## What's inside
 
@@ -27,11 +27,28 @@ dotfiles/
 │   ├── nvim/init.lua
 │   └── scripts/fuzzel-emoji, wallpaper-blur.sh
 │
-└── violet-evergarden/      ✉️ Violet iris blue — quiet & dignified
-    ├── niri/config.kdl
+├── violet-evergarden/      ✉️ Violet iris blue — quiet & dignified
+│   ├── niri/config.kdl
+│   ├── BetterDiscord/themes/violet-evergarden.theme.css
+│   ├── waybar/config, style.css, lang.sh
+│   ├── fuzzel/fuzzel.ini
+│   ├── alacritty/
+│   │   ├── alacritty.toml
+│   │   └── themes/violet-evergarden.toml
+│   ├── ashell/config.toml
+│   ├── starship/starship.toml
+│   ├── wlogout/layout, style.css
+│   ├── gtklock/config.ini, style.css
+│   ├── swaylock/config
+│   ├── mako/config
+│   ├── fastfetch/config.jsonc
+│   ├── nvim/init.lua
+│   └── scripts/fuzzel-emoji
+│
+└── hyprviolet/            ✉️ Violet Evergarden on Hyprland (Fedora 44)
+    ├── hypr/hyprland.lua  (Hyprland 0.57.x Lua config, same palette)
     ├── BetterDiscord/themes/violet-evergarden.theme.css
-    ├── quickshell/blur-backdrop/shell.qml
-    ├── waybar/config, style.css, lang.sh
+    ├── waybar/config, style.css (Hyprland modules)
     ├── fuzzel/fuzzel.ini
     ├── alacritty/
     │   ├── alacritty.toml
@@ -44,7 +61,7 @@ dotfiles/
     ├── mako/config
     ├── fastfetch/config.jsonc
     ├── nvim/init.lua
-    └── scripts/fuzzel-emoji, wallpaper-blur.sh
+    └── scripts/fuzzel-emoji
 ```
 
 ## Themes
@@ -71,6 +88,64 @@ Quiet, dignified, and precise. Violet iris meets golden brass.
 | Urgent | `#c04858` (crimson wax seal) |
 | Inactive | `#5a6088` (navy uniform blue) |
 | Positive | `#5a9e7a` (emerald brooch) |
+
+## HyprViolet — Hyprland on Fedora 44
+
+`hyprviolet/` is the Violet Evergarden theme with the compositor swapped from Niri to Hyprland. The bar, launcher, terminal, lock screen and BetterDiscord theme carry over; Waybar uses Hyprland's own modules, the fonts match the README's install step, and `hypr/hyprland.lua` replaces `niri/config.kdl`. Deploy with the same copy pattern:
+
+```bash
+cp -r hyprviolet/* ~/.config/
+```
+
+Hyprland 0.55 and newer configures itself through Lua (`~/.config/hypr/hyprland.lua`); the legacy hyprlang `.conf` loader is gone by 0.57, so this theme ships `hypr/hyprland.lua` instead of a `niri/config.kdl`. The file follows the official `example/hyprland.lua` from the v0.57.2 release.
+
+### Packages (Fedora 44)
+
+```bash
+# Compositor — maintained COPR, verified building 0.57.2 for F42–F45 (x86_64 + aarch64)
+sudo dnf copr enable sdegler/hyprland
+sudo dnf install hyprland xdg-desktop-portal-hyprland
+
+# Polkit agent (same COPR)
+sudo dnf install hyprpolkitagent
+
+# Overview plugin (replaces Niri's built-in overview)
+#   hyprexpo was REMOVED from hyprland-plugins upstream (May 2026, unmaintained);
+#   Hyprspace is the maintained replacement and builds with hyprpm:
+sudo dnf install gcc gcc-c++ make cmake git
+hyprpm add https://github.com/KZDKM/Hyprspace
+hyprpm enable Hyprspace
+
+# Screenshots — hyprshot is a shell script, not packaged for Fedora
+sudo dnf install grim slurp jq libnotify wl-clipboard
+git clone https://github.com/Gustash/hyprshot.git ~/Hyprshot
+mkdir -p ~/.local/bin
+ln -s ~/Hyprshot/hyprshot ~/.local/bin/hyprshot
+chmod +x ~/Hyprshot/hyprshot
+```
+
+Before first boot:
+
+- **Wallpaper** — the theme does not ship one. Put an image at `~/.config/wallpaper/wallpaper.jpg`; the autostart skips the swww call if it is missing.
+- **Screenshots** — `~/.local/bin` is added to `PATH` by `hyprland.lua`, and the pictures folder is created at startup, so the binds work without further setup.
+- **Monitors** — `hyprland.lua` hardcodes `HDMI-A-1` (top) and `eDP-1` (bottom) in the two `hl.monitor` calls *and* in twelve monitor focus/move binds. If `hyprctl monitors` shows different connectors, update both places.
+- **gtklock modules** — `gtklock/config.ini` loads `userinfo-module.so` and `powerbar-module.so`. On Fedora 44, build v4-compatible modules and install them where gtklock looks, or comment out the `modules=` line until you do.
+
+Notes on the choices:
+
+- **sdegler over nett00n**: both COPRs build current 0.57.x for Fedora 44, but `nett00n/hyprland` currently disables its `hyprland-plugins` builds, so use sdegler when plugins are involved. Never enable two Hyprland COPRs at once, and avoid the abandoned `solopasha/hyprland`.
+- **ashell**: keep your existing build, or use the COPR (`sudo dnf copr enable killcrb/ashell && sudo dnf install ashell`, builds 0.11.0 for F44/F45). ashell has a native Hyprland backend and auto-detects the compositor; `ashell/config.toml` only changes the font family to match the README.
+- **gtklock**: on Fedora 44 it is in the official repos (`sudo dnf install gtklock`, 4.0.0) — the COPR step below is only for older releases.
+- **swww** is not in the Fedora repos; keep whatever source/cargo build already runs under Niri.
+- **Everything else is unchanged** from the Niri themes and already in the Fedora repos: alacritty, fuzzel, wlogout, cliphist, wl-clipboard, playerctl, brightnessctl, fastfetch, neovim.
+- **mako** is shipped as a config but not started: ashell owns `org.freedesktop.Notifications`. Start mako only if you disable ashell's notification daemon.
+
+Behavioral differences to expect:
+
+- Workspace model: Hyprland uses numbered workspaces shared across both monitors, not Niri's per-monitor vertical strips.
+- Niri's `prefer-no-csd` has no equivalent, so GTK apps keep their own header bars.
+- Screenshot naming/location is handled by hyprshot (`HYPRSHOT_DIR` is set to `~/Pictures/Screenshots` in the config), not a compositor option.
+- Niri stays installed and selectable at the login screen, so you can compare sessions.
 
 ## Dependencies
 
@@ -159,6 +234,7 @@ cd gtklock-powerbar-module
 meson setup build
 ninja -C build
 sudo ninja -C build install
+```
 
 ### Alternative: swaylock-effects (blur, vignette, clock)
 
@@ -203,7 +279,8 @@ fc-list | grep -i "AdwaitaMono.*Nerd"
 
 ```bash
 # Wallpaper (animated transitions)
-sudo dnf install swww
+# swww is not packaged for Fedora — use a COPR or build it from source.
+# https://github.com/LGFae/swww
 
 # Session lifecycle (DMS — enables proper login/logout flow)
 sudo dnf install dms
@@ -241,15 +318,18 @@ cd dotfiles
 
 # Pick your theme (e.g. violet-evergarden)
 THEME=violet-evergarden
+# Niri themes: violet-evergarden, sakura-season. For hyprviolet use the HyprViolet section's
+# `cp -r hyprviolet/* ~/.config/` instead of this per-file block.
 
 # Niri
 cp $THEME/niri/config.kdl ~/.config/niri/config.kdl
+# Hyprland themes instead ship the compositor config as $THEME/hypr/hyprland.lua
 
 # Waybar
 cp $THEME/waybar/config ~/.config/waybar/config
 cp $THEME/waybar/style.css ~/.config/waybar/style.css
-cp $THEME/waybar/lang.sh ~/.config/waybar/lang.sh
-chmod +x ~/.config/waybar/lang.sh
+# Niri themes also carry the language helper; hyprviolet uses waybar's hyprland/language module
+[ -f $THEME/waybar/lang.sh ] && cp $THEME/waybar/lang.sh ~/.config/waybar/lang.sh && chmod +x ~/.config/waybar/lang.sh
 
 # Fuzzel (app launcher)
 cp $THEME/fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
@@ -325,7 +405,7 @@ niri msg action quit-and-replace
 
 ## Keybinds
 
-> Press `Mod+Shift+/` to see the hotkey overlay (disabled at startup).
+> Niri themes only: press `Mod+Shift+/` to see the hotkey overlay (disabled at startup). Hyprland has no overlay; `hyprviolet/` drops that bind.
 
 | Key | Action |
 |---|---|
@@ -335,7 +415,7 @@ niri msg action quit-and-replace
 | `Mod+Shift+E` | ⏻ Power Menu (wlogout) |
 | `Mod+Shift+.` | 😊 Emoji Picker |
 | `Mod+Shift+C` | 📋 Clipboard History |
-| `Mod+Shift+Slash` | Hotkey Overlay |
+| `Mod+Shift+Slash` | Hotkey Overlay (Niri only) |
 | `Super+Alt+L` | Lock Screen |
 | `Print` | Screenshot |
 | `Ctrl+Print` | Screenshot (screen) |
@@ -373,11 +453,11 @@ To opt out, comment out the `spawn-sh-at-startup "qs …"` line and the matching
 
 ## Lock screen
 
-Super+Alt+L triggers your chosen locker. Both are configured in the Niri keybinds —
-swap the comment to switch:
+Super+Alt+L triggers the locker. The Niri keybinds configure both — swap the comment to switch;
+`hyprviolet/` binds gtklock only (the swaylock config is included but unused):
 
 ```kdl
-// Lock screen — pick one:
+// Niri lock screen — pick one:
 Super+Alt+L { spawn "gtklock"; }
 // Super+Alt+L { spawn "swaylock"; }
 ```
