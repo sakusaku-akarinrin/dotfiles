@@ -65,8 +65,10 @@ end
 
 hl.config({
     general = {
-        gaps_in  = 12,   -- Niri: layout { gaps 12 }
-        gaps_out = 12,
+        -- Niri ships `gaps 12`; narrowed here on request (4 leaves a tight
+        -- gutter while keeping the 2 px border readable).
+        gaps_in  = 4,
+        gaps_out = 4,
 
         border_size = 2, -- Niri: border { width 2 }
 
