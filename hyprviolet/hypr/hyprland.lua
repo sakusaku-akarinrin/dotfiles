@@ -321,16 +321,16 @@ hl.bind(mainMod .. " + PAGE_DOWN", hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(mainMod .. " + I",         hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(mainMod .. " + PAGE_UP",   hl.dsp.focus({ workspace = "m-1" }))
 
--- Arrow-key workspace walk: SHIFT + Left/Right changes workspace, and adding
--- CTRL takes the focused window along. Both use `m±N`, which cycles through
--- the workspaces that already exist on this monitor: it never jumps to the
--- other monitor, never creates an empty one, and wraps at the ends (from the
--- first workspace, Left lands on the last and vice versa). To create a new
--- workspace, use the number keys or CTRL+U/I.
-hl.bind(mainMod .. " + SHIFT + LEFT",  hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.focus({ workspace = "m+1" }))
-hl.bind(mainMod .. " + CTRL + SHIFT + LEFT",  hl.dsp.window.move({ workspace = "m-1", follow = true }))
-hl.bind(mainMod .. " + CTRL + SHIFT + RIGHT", hl.dsp.window.move({ workspace = "m+1", follow = true }))
+-- Arrow-key workspace walk: SHIFT + Left/Right steps to the previous/next
+-- numbered workspace, and adding CTRL takes the focused window along. These
+-- use the plain `±1` selector, a true numeric increment: it creates the
+-- workspace when it does not exist, does not wrap, and does not skip over
+-- empty workspaces. (U/I, Page_Up/Down and the wheel keep the `m±1` cycling
+-- behaviour, which walks only the workspaces that already exist here.)
+hl.bind(mainMod .. " + SHIFT + LEFT",  hl.dsp.focus({ workspace = "-1" }))
+hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.focus({ workspace = "+1" }))
+hl.bind(mainMod .. " + CTRL + SHIFT + LEFT",  hl.dsp.window.move({ workspace = "-1", follow = true }))
+hl.bind(mainMod .. " + CTRL + SHIFT + RIGHT", hl.dsp.window.move({ workspace = "+1", follow = true }))
 
 -- Move window to adjacent workspace, silently (Niri: Mod+Ctrl+U/I, Page_Down/Page_Up)
 -- Moving creates the next workspace, as Niri does when the strip runs out.
