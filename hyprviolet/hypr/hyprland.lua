@@ -307,9 +307,8 @@ hl.bind(mainMod .. " + CTRL + SHIFT + L",    hl.dsp.window.move({ monitor = "eDP
 -- exist here: workspaces are shared across both monitors.
 
 for i = 1, 9 do
-    hl.bind(mainMod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i, follow = true }))  -- move + follow (Hyprland habit)
-    hl.bind(mainMod .. " + CTRL + " .. i,  hl.dsp.window.move({ workspace = i, follow = false })) -- silent; Niri: move-column-to-workspace
+    hl.bind(mainMod .. " + " .. i,        hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + CTRL + " .. i, hl.dsp.window.move({ workspace = i, follow = true })) -- move + follow
 end
 
 -- Adjacent workspaces (Niri: focus-workspace down/up on U/I, Page_Down/Page_Up)
