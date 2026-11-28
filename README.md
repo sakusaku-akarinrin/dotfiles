@@ -47,6 +47,7 @@ dotfiles/
 │
 └── hyprviolet/            ✉️ Violet Evergarden on Hyprland (Fedora 44)
     ├── hypr/hyprland.lua  (Hyprland 0.57.x Lua config, same palette)
+    ├── hyprshell/config.ron, styles.css  (Alt+Tab window switcher)
     ├── BetterDiscord/themes/violet-evergarden.theme.css
     ├── waybar/config, style.css (Hyprland modules)
     ├── fuzzel/fuzzel.ini
@@ -125,9 +126,36 @@ ln -s ~/Hyprshot/hyprshot ~/.local/bin/hyprshot
 chmod +x ~/Hyprshot/hyprshot
 ```
 
+### Alt+Tab switcher — hyprshell
+
+hyprshell draws the Alt+Tab switcher as a row of window cards. It is a GitHub release binary, not a Fedora package, and needs GTK4's layer-shell library at runtime:
+
+```bash
+sudo dnf install gtk4 libadwaita gtk4-layer-shell
+
+cd /tmp
+curl -LO https://github.com/H3rmt/hyprshell/releases/download/v4.10.10/hyprshell-4.10.10-x86_64.tar.zst
+tar --zstd -xf hyprshell-4.10.10-x86_64.tar.zst
+install -Dm755 hyprshell ~/.local/bin/hyprshell
+# Built-in themes and GUI editor previews (optional — this repo ships its own styles.css)
+sudo mkdir -p /usr/share/hyprshell
+sudo tar --no-same-owner -xf usr-share.tar -C /usr/share/hyprshell
+```
+
+`hyprshell/config.ron` enables only the Switch mode: `alt` + `Tab`, four cards per row, no window filter so every window stays reachable as it was with the `cycle_next` binds. `hyprshell/styles.css` paints it in the Violet palette (midnight-ink plate, navy border, iris highlight on the selected card). The autostart block in `hyprland.lua` runs `hyprshell run`, so it starts with the session, and hyprshell replaces the plain `ALT + TAB` binds while it runs.
+
+After editing the config:
+
+```bash
+hyprshell config check     # validates ~/.config/hyprshell/config.ron
+```
+
+The Launcher and Overview modes are deliberately left off — fuzzel (`SUPER+D`) and Hyprspace (`SUPER+O`) already fill those roles.
+
 Before first boot:
 
 - **Wallpaper** — the theme does not ship one. Put an image at `~/.config/wallpaper/wallpaper.jpg`; the autostart skips the swww call if it is missing.
+- **hyprshell** — optional. Without the binary, Alt+Tab falls back to the plain `cycle_next` binds that stay in `hyprland.lua`; with it, hyprshell takes over the same shortcut.
 - **Screenshots** — `~/.local/bin` is added to `PATH` by `hyprland.lua`, and the pictures folder is created at startup, so the binds work without further setup.
 - **Monitors** — `hyprland.lua` hardcodes `HDMI-A-1` (top) and `eDP-1` (bottom) in the two `hl.monitor` calls *and* in twelve monitor focus/move binds. If `hyprctl monitors` shows different connectors, update both places.
 - **gtklock modules** — `gtklock/config.ini` loads `userinfo-module.so` and `powerbar-module.so`. On Fedora 44, build v4-compatible modules and install them where gtklock looks, or comment out the `modules=` line until you do.

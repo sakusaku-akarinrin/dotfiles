@@ -1,0 +1,57 @@
+/* ╭──────────────────────────────────────────────╮
+   │  ✉️  Violet Evergarden · hyprshell Styles    │
+   │  "I want to know what 'I love you' means."   │
+   ╰──────────────────────────────────────────────╯
+   Palette:
+     Violet iris ...... #8888cc    Active border / selected card
+     Golden letter .... #d4b06a    Warm highlight
+     Navy uniform ..... #5a6088    Inactive border
+     Ivory paper ...... #f0e8d8    Primary text
+     Midnight ink ..... #1a1830    Card background
+     Deep ink ......... #100e1a    Overlay plate
+
+   GTK only reads a subset of CSS; the properties below are supported by
+   GTK 4. The :root variables are fallbacks everywhere in hyprshell, so a
+   component without its own rule inherits the palette automatically.
+*/
+
+:root {
+    --border-color: rgba(90, 96, 136, 0.85);        /* navy uniform */
+    --border-color-active: rgba(136, 136, 204, 1);  /* violet iris */
+
+    --bg-color: rgba(26, 24, 48, 0.88);             /* midnight ink */
+    --bg-color-hover: rgba(136, 136, 204, 0.14);    /* iris wash */
+
+    --border-radius: 10px;                          /* = decoration.rounding */
+    --border-size: 2px;
+    --border-style: solid;
+
+    --text-color: rgba(240, 232, 216, 1);           /* ivory paper */
+
+    --window-padding: 3px;
+    --bg-window-color: rgba(16, 14, 26, 0.92);      /* deep ink */
+}
+
+/* One monospace family across the bar, terminal and switcher. */
+* {
+    font-family: "AdwaitaMono Nerd Font", "Noto Sans", sans-serif;
+}
+
+/* ── Switch overlay ────────────────────────────────────────────── */
+
+/* The window is the layer surface; its padding is the only room the monitor
+   plate's outer shadow has, so keep it wider than the 30 px shadow reach. */
+.window {
+    padding: 30px;
+}
+
+.monitor {
+    /* Deeper halo than the stock shadow, tinted with the theme's ink. */
+    box-shadow: 0 0 24px 6px rgba(16, 14, 26, 0.65);
+}
+
+/* The selected card keeps its violet border and gains a stronger iris wash
+   than hover, so the choice reads at a glance even on a dark window. */
+.client.active {
+    background: rgba(136, 136, 204, 0.22);
+}

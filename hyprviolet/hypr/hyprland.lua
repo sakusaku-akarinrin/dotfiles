@@ -255,7 +255,10 @@ end)
 -- })
 
 -- ─── Alt+Tab window cycling ──────────────────────────────────────
--- Niri's recent-windows previews need the hyprswitch tool; plain cycling here.
+-- Niri's recent-windows switcher has no direct Hyprland equivalent; these are
+-- plain cycles kept as the fallback. hyprshell (started in the autostart
+-- block) unbinds and replaces both binds with its card switcher at runtime,
+-- and leaves them in place when the binary is not installed.
 
 hl.bind("ALT + TAB",         hl.dsp.window.cycle_next({ next = true }))
 hl.bind("ALT + SHIFT + TAB", hl.dsp.window.cycle_next({ next = false }))
