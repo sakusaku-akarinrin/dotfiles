@@ -105,7 +105,7 @@ Hyprland 0.55 and newer configures itself through Lua (`~/.config/hypr/hyprland.
 ```bash
 # Compositor — maintained COPR, verified building 0.57.2 for F42–F45 (x86_64 + aarch64)
 sudo dnf copr enable sdegler/hyprland
-sudo dnf install hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+sudo dnf install hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk adw-gtk3-theme
 
 # Polkit agent (same COPR)
 sudo dnf install hyprpolkitagent
@@ -131,7 +131,7 @@ Before first boot:
 - **Screenshots** — `~/.local/bin` is added to `PATH` by `hyprland.lua`, and the pictures folder is created at startup, so the binds work without further setup.
 - **Monitors** — `hyprland.lua` hardcodes `HDMI-A-1` (top) and `eDP-1` (bottom) in the two `hl.monitor` calls *and* in twelve monitor focus/move binds. If `hyprctl monitors` shows different connectors, update both places.
 - **gtklock modules** — `gtklock/config.ini` loads `userinfo-module.so` and `powerbar-module.so`. On Fedora 44, build v4-compatible modules and install them where gtklock looks, or comment out the `modules=` line until you do.
-- **Dark apps** — the theme ships `gtk-3.0/settings.ini` and `gtk-4.0/settings.ini` (`Adwaita-dark`, `prefer-dark`), and the autostart sets `org.gnome.desktop.interface color-scheme` to `prefer-dark` for libadwaita programs such as Files. That key needs a session bus, and `xdg-desktop-portal-gtk` must be installed for sandboxed/portal apps to see it. Firefox takes its window chrome from the GTK theme; set *Website appearance → Dark* inside Firefox if you also want pages dark.
+- **Dark apps** — the theme ships `gtk-3.0/settings.ini` and `gtk-4.0/settings.ini` (`adw-gtk3-dark`, `prefer-dark`), and the autostart sets `org.gnome.desktop.interface color-scheme` to `prefer-dark` for libadwaita programs such as Files. Fedora 44 no longer ships the old `Adwaita-dark` GTK3 theme, so install `adw-gtk3-theme`; that key also needs a session bus, and `xdg-desktop-portal-gtk` must be installed for sandboxed/portal apps to see it. Firefox has its own theme switch (**Settings → Appearance → Firefox theme → Dark**), which overrides GTK and is what actually tints its toolbars; set *Website appearance → Dark* there too if you also want pages dark.
 
 Notes on the choices:
 
