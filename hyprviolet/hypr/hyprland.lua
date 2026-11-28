@@ -162,6 +162,8 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("ashell")                     -- bar + notification daemon (mako is not started)
+    -- Alt+Tab switcher; registers its own bind from ~/.config/hyprshell/config.ron.
+    hl.exec_cmd("hyprshell run")
     hl.exec_cmd("swww-daemon")
     -- swww needs a moment before it accepts an image; skip cleanly if no wallpaper is installed.
     hl.exec_cmd([[sleep 0.5 && { [ -f "$HOME/.config/wallpaper/wallpaper.jpg" ] && swww img "$HOME/.config/wallpaper/wallpaper.jpg"; } || true]])
